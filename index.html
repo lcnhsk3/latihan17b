@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>HSK 3 · 第17课 · 谁都有办法 ·  latihan baru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, textarea, .btn-opsi, .btn-pilih, .btn-bs, .btn-kata,
+        .pair-item-left, .pair-item-right, .btn-utama, .btn-review {
+            -webkit-user-select: auto;
+            -khtml-user-select: auto;
+            -moz-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
+        }
+        body {
+            -webkit-touch-callout: none;
+            background: linear-gradient(145deg, #d9f0ec 0%, #b2dfdb 100%);
+            background-attachment: fixed;
+            padding: 30px 20px;
+            color: #1e3a5f;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .pokemon-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #ffb74d 0%, #ff9800 100%);
+            padding: 18px 30px;
+            border-radius: 60px 60px 30px 30px;
+            box-shadow: 0 10px 0 #b45309, 0 8px 20px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            border: 3px solid #2d1b0e;
+            color: #0f172a;
+            flex-wrap: wrap;
+        }
+        .pokemon-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 0 #ffedd5;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+        .pokemon-header i {
+            font-size: 3rem;
+            color: #ffde00;
+            text-shadow: 2px 2px 0 #2d1b0e;
+        }
+        .timer-container {
+            background: #1e293b;
+            border-radius: 60px;
+            padding: 15px 30px;
+            margin: 0 0 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 4px solid #fde047;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8rem;
+            box-shadow: 8px 8px 0 #0f172a;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: #dc2626;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 3px solid #fde047;
+            color: white;
+            font-family: monospace;
+            letter-spacing: 5px;
+        }
+        .section-card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border: 5px solid #2563eb;
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 12px 12px 0 #1e40af, 0 12px 25px rgba(0,0,0,0.2);
+            padding: 30px 25px;
+            margin-bottom: 50px;
+        }
+        .section-title {
+            background: linear-gradient(145deg, #dc2626, #ef4444);
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 40px 10px 40px 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.7rem;
+            margin-top: -60px;
+            margin-bottom: 25px;
+            border: 4px solid #fde047;
+            box-shadow: 6px 6px 0 #854d0e;
+            text-shadow: 2px 2px 0 #3d2b1a;
+        }
+        .section-title i {
+            margin-right: 15px;
+            color: #fde047;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .soal-item {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 25px 8px 25px 8px;
+            border: 3px solid #6b5a9c;
+            box-shadow: 7px 7px 0 #4a3b6b;
+            margin-bottom: 20px;
+        }
+        .benar-salah-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-bs {
+            background: #f2f2f2;
+            border: 3px solid #444;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 4px 4px 0 #888;
+        }
+        .btn-bs.selected { background: #90caf9; border-color: #0d47a1; box-shadow: 2px 2px 0 #0d2c4a; color: #0d1f3a; }
+        .btn-bs.benar { background: #3acf3a !important; border-color: #1f7a1f !important; color: white; box-shadow: 2px 2px 0 #0a3b0a; }
+        .btn-bs.salah { background: #ff5e5e !important; border-color: #a00000 !important; color: white; box-shadow: 2px 2px 0 #5a0000; }
+        .dialog-box {
+            background: #fef9c3;
+            padding: 12px;
+            border-radius: 20px;
+            border: 2px solid #b45309;
+            margin-bottom: 12px;
+        }
+        .dialog-line { font-size: 1.2rem; margin: 5px 0; }
+        .pertanyaan { font-size: 1.2rem; font-weight: 700; margin: 12px 0 8px; }
+        .opsi-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .btn-opsi {
+            background: #f2f2f2; border: 3px solid #444; padding: 10px 15px; border-radius: 30px;
+            font-weight: 600; cursor: pointer; transition: 0.1s; box-shadow: 3px 3px 0 #888; text-align: left;
+        }
+        .btn-opsi.selected { background: #90caf9; border-color: #0d47a1; box-shadow: 2px 2px 0 #0d2c4a; color: #0d1f3a; }
+        .btn-opsi.benar { background: #3acf3a !important; border-color: #1f7a1f !important; color: white; box-shadow: 2px 2px 0 #0a3b0a; }
+        .btn-opsi.salah { background: #ff5e5e !important; border-color: #a00000 !important; color: white; box-shadow: 2px 2px 0 #5a0000; }
+        .btn-pilih {
+            background: #f2f2f2; border: 3px solid #444; padding: 12px 25px; border-radius: 30px;
+            font-weight: 700; cursor: pointer; transition: 0.1s; box-shadow: 4px 4px 0 #888;
+        }
+        .btn-pilih.selected { background: #90caf9; border-color: #0d47a1; box-shadow: 2px 2px 0 #0d2c4a; color: #0d1f3a; }
+        .btn-pilih.benar { background: #3acf3a !important; border-color: #1f7a1f !important; color: white; box-shadow: 2px 2px 0 #0a3b0a; }
+        .btn-pilih.salah { background: #ff5e5e !important; border-color: #a00000 !important; color: white; box-shadow: 2px 2px 0 #5a0000; }
+        .input-kotak {
+            background: white; border: 4px solid #7b3f00; border-radius: 20px; padding: 10px 20px;
+            font-size: 1.5rem; text-align: center; width: 100%; letter-spacing: 2px;
+            font-weight: 600; color: #1e3a5f; box-shadow: inset 3px 3px 0 #bbb;
+        }
+        .input-kotak.benar { background: #a5d6a5; border-color: #1f7a1f; }
+        .input-kotak.salah { background: #ffab91; border-color: #b71c1c; }
+        .bank-kata-container {
+            background: #fef3c7; border: 5px dashed #b45309; border-radius: 50px; 
+            padding: 20px; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 12px;
+            align-items: center; justify-content: center;
+        }
+        .btn-kata {
+            background: #ffcb05; border: 3px solid #2d70b0; padding: 10px 25px;
+            border-radius: 40px; font-size: 1.4rem; font-weight: 700; color: #1f3c7a;
+            box-shadow: 5px 5px 0 #1f4f8a; cursor: pointer; transition: 0.05s;
+        }
+        .btn-kata:active { transform: scale(0.95); box-shadow: 2px 2px 0 #1f4f8a; }
+        .soal-isian {
+            background: #f1f8e9; border: 4px solid #558b2f; border-radius: 30px 10px 30px 10px;
+            padding: 20px; box-shadow: 8px 8px 0 #33691e;
+        }
+        .soal-isian p { font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; }
+        .pasangan-container { display: flex; justify-content: space-between; gap: 30px; margin-top: 20px; }
+        .kolom-pasangan { 
+            background: #a1d6e2; border-radius: 25px; padding: 20px; flex: 1; border: 4px solid #1f7a7a; 
+            min-height: 350px; position: relative;
+        }
+        .pair-item-left, .pair-item-right {
+            background: #fef9d9; padding: 15px 20px; margin: 12px 0;
+            border-radius: 40px 8px 40px 8px; border: 3px solid #b98229;
+            font-weight: 600; box-shadow: 5px 5px 0 #7c5e1a; cursor: pointer;
+            transition: 0.1s; position: relative;
+        }
+        .pair-item-left {
+            cursor: grab;
+            touch-action: none;
+            -webkit-touch-action: none;
+        }
+        .pair-item-left.dragging {
+            opacity: 0.6;
+            box-shadow: 0 0 0 3px #2563eb;
+            cursor: grabbing;
+        }
+        .pair-item-left.paired, .pair-item-right.paired { 
+            background: #b8e2f2 !important; 
+            border-color: #0f6e8a !important; 
+            box-shadow: 2px 2px 0 #0a495a;
+            color: #042431;
+        }
+        .pair-item-left.benar, .pair-item-right.benar { background: #a5d6a5 !important; border-color: #1f7a1f !important; }
+        .pair-item-left.salah, .pair-item-right.salah { background: #ffab91 !important; border-color: #b71c1c !important; }
+        .drag-ghost {
+            position: fixed; 
+            background: #ffcb05; 
+            padding: 15px 25px;
+            border-radius: 40px 8px 40px 8px; 
+            border: 3px solid #2d70b0;
+            font-weight: 700; 
+            color: #1f3c7a; 
+            box-shadow: 8px 8px 0 #1f4f8a;
+            pointer-events: none; 
+            z-index: 9999; 
+            transform: translate(-50%, -50%);
+            opacity: 0.9; 
+            white-space: nowrap;
+            display: none;
+        }
+        .btn-utama {
+            background: #dc2626; border: none; color: white; padding: 20px 70px;
+            font-size: 2rem; border-radius: 80px; font-weight: 700; border-bottom: 10px solid #991b1b;
+            margin: 40px auto; cursor: pointer; display: block; transition: 0.05s linear;
+        }
+        .btn-utama:active { border-bottom-width: 4px; transform: translateY(6px); }
+        .btn-review {
+            background: #2563eb; border: none; color: white; padding: 15px 50px;
+            font-size: 1.8rem; border-radius: 60px; font-weight: 700; border-bottom: 8px solid #1e40af;
+            margin: 20px auto; cursor: pointer; display: inline-block; transition: 0.05s linear;
+        }
+        .btn-review:active { border-bottom-width: 3px; transform: translateY(5px); }
+        .laporan-akhir {
+            background: #0f172a; color: white; padding: 30px; border-radius: 60px 20px 60px 20px;
+            margin-top: 30px; font-size: 1.5rem; border: 6px solid #facc15; text-align: center;
+        }
+        footer { text-align: center; margin-top: 40px; font-size: 1.3rem; color: #1e3a5f; font-weight: 700; }
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .pokemon-header h1 { font-size: 1.8rem; }
+            .timer-container { font-size: 1.4rem; }
+            .timer-box { padding: 8px 20px; }
+            .section-title { font-size: 1.4rem; padding: 10px 25px; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 20px 10px; }
+            .btn-utama { padding: 15px 30px; font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <div class="pokemon-header">
+        <i class="fas fa-paw"></i>
+        <h1>⚡ HSK 3 · 第17课 · 新版练习 ⚡</h1>
+        <i class="fas fa-bolt"></i>
+    </div>
+
+    <div class="timer-container">
+        <span><i class="fas fa-hourglass-half"></i> Sisa Waktu</span>
+        <span class="timer-box" id="timerDisplay">56:00</span>
+    </div>
+
+    <p style="text-align: center; font-size: 1.6rem; margin-bottom: 20px; font-weight: 700; background: white; display: inline-block; padding: 10px 35px; border-radius: 40px; border: 4px solid #2563eb;">✨ 70 Soal Baru · Bab 17 ✨</p>
+
+    <!-- ===== 1. 判断对错 (10) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-check-circle"></i> 判断对错 · 10</div>
+        <div class="grid-2" id="benarSalahContainer"></div>
+    </div>
+
+    <!-- ===== 2. LISTENING (10) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-headphones-alt"></i> 听力特训 · 10</div>
+        <div class="grid-2" id="listening-soal"></div>
+    </div>
+
+    <!-- ===== 3. PILIHAN GANDA (10) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-question-circle"></i>  PILIHAN GANDA · 10</div>
+        <div id="pilihan-ganda-container"></div>
+    </div>
+
+    <!-- ===== 4. ISIAN HANZI (10) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-pencil-alt"></i>  ISIAN HANZI · 10</div>
+        <div id="bankKataIsian" class="bank-kata-container"></div>
+        <div id="soal-isian-container" class="grid-2"></div>
+    </div>
+
+    <!-- ===== 5. MENGETIK HANZI (PINYIN) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-keyboard"></i>  TULIS HANZI (pinyin) · 10</div>
+        <div id="ketik-hanzi-grid" class="grid-2"></div>
+    </div>
+
+    <!-- ===== 6. INDONESIA → HANZI ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-language"></i>  INDONESIA → HANZI · 10</div>
+        <div id="indo-hanzi-grid" class="grid-2"></div>
+    </div>
+
+    <!-- ===== 7. MENJODOHKAN DRAG & DROP (2 set) ===== -->
+    <div class="section-card">
+        <div class="section-title"><i class="fas fa-link"></i>  JODOHKAN · set 1 (5) — tarik kiri ke kanan</div>
+        <div id="pasangan-set1" class="pasangan-container"></div>
+        <div style="margin: 30px 0;"></div>
+        <div class="section-title"><i class="fas fa-link"></i>  JODOHKAN · set 2 (5) — tarik kiri ke kanan</div>
+        <div id="pasangan-set2" class="pasangan-container"></div>
+    </div>
+
+    <button id="submitGlobalBtn" class="btn-utama"><i class="fas fa-paper-plane"></i> KIRIM SEMUA JAWABAN</button>
+    <div id="laporanGlobal" class="laporan-akhir" style="display: none;"></div>
+    <footer><i class="fas fa-pokeball"></i>  HSK 3 · 70 Soal Baru  <i class="fas fa-pokeball"></i></footer>
+
+    <div id="dragGhost" class="drag-ghost"></div>
+
+    <script>
+        (function() {
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            // ========== 1. 判断对错 (10 soal baru) ==========
+            const bsDataOriginal = [
+                { kalimat: "小丽下个星期要结婚，所以想请假。", pernyataan: "小丽自己结婚。", jawaban: "S" },
+                { kalimat: "小丽和那个高高的男人是邻居，后来成了同事。", pernyataan: "他们后来成了同事。", jawaban: "S" },
+                { kalimat: "周太太三年没运动，觉得不舒服。", pernyataan: "周太太因为没运动所以不舒服。", jawaban: "B" },
+                { kalimat: "周明建议太太去医院检查。", pernyataan: "周明让太太去医院。", jawaban: "S" },
+                { kalimat: "运动最好的时间是早上8点。", pernyataan: "早上8点运动最好。", jawaban: "S" },
+                { kalimat: "冬天运动应该比9点晚一些。", pernyataan: "冬天运动时间要晚。", jawaban: "B" },
+                { kalimat: "运动完口渴的时候可以马上喝水。", pernyataan: "运动完口渴马上喝水好。", jawaban: "S" },
+                { kalimat: "运动要根据自己的健康情况。", pernyataan: "运动必须根据自己的情况。", jawaban: "B" },
+                { kalimat: "小丽的丈夫只会踢足球。", pernyataan: "小丽的丈夫只会踢足球。", jawaban: "S" },
+                { kalimat: "周太太决定每天游泳。", pernyataan: "周太太决定每天游泳。", jawaban: "S" }
+            ];
+            let bsData = shuffleArray([...bsDataOriginal]);
+            let bsUserAnswers = new Array(10).fill(null);
+            const bsContainer = document.getElementById('benarSalahContainer');
+            bsContainer.innerHTML = bsData.map((item, idx) => {
+                return `<div class="soal-item" data-bs="${idx}">
+                    <p style="font-size:1.2rem; background:#e0f7fa; padding:10px; border-radius:20px;"><i class="fas fa-quote-left"></i> ${item.kalimat}</p>
+                    <p style="font-size:1.1rem; font-weight:600; margin-top:12px;">📌 Pernyataan: ${item.pernyataan}</p>
+                    <div class="benar-salah-container" id="bs-${idx}">
+                        <span class="btn-bs" onclick="pilihBS(${idx}, 'B')" id="bs-${idx}-B"><i class="fas fa-check-circle"></i> BENAR</span>
+                        <span class="btn-bs" onclick="pilihBS(${idx}, 'S')" id="bs-${idx}-S"><i class="fas fa-times-circle"></i> SALAH</span>
+                    </div>
+                </div>`;
+            }).join('');
+            window.pilihBS = function(idx, pilih) {
+                bsUserAnswers[idx] = pilih;
+                document.getElementById(`bs-${idx}-B`).classList.remove('selected');
+                document.getElementById(`bs-${idx}-S`).classList.remove('selected');
+                document.getElementById(`bs-${idx}-${pilih}`).classList.add('selected');
+            };
+
+            // ========== 2. LISTENING (10 percakapan baru) ==========
+            const listeningOriginal = [
+                { percakapan: ["A: 你请几天假？", "B: 一共三天。"], pertanyaan: "B请假几天？", opsi: ["A. 两天", "B. 三天", "C. 四天", "D. 五天"], jawaban: "B" },
+                { percakapan: ["A: 你们以前是邻居吗？", "B: 对，后来还是大学同学。"], pertanyaan: "他们现在是什么关系？", opsi: ["A. 邻居", "B. 大学同学", "C. 邻居和同学", "D. 同事"], jawaban: "C" },
+                { percakapan: ["A: 他有什么爱好？", "B: 他喜欢唱歌、画画儿。"], pertanyaan: "他的爱好是什么？", opsi: ["A. 唱歌和画画儿", "B. 踢足球", "C. 游泳", "D. 跑步"], jawaban: "A" },
+                { percakapan: ["A: 你多久没运动了？", "B: 我两年没运动了。"], pertanyaan: "B多久没运动？", opsi: ["A. 一年", "B. 两年", "C. 三年", "D. 四年"], jawaban: "B" },
+                { percakapan: ["A: 为了健康，你决定做什么？", "B: 我决定每天跑步。"], pertanyaan: "B决定做什么？", opsi: ["A. 跑步", "B. 游泳", "C. 打球", "D. 爬山"], jawaban: "A" },
+                { percakapan: ["A: 什么时候运动最好？", "B: 早上9点。"], pertanyaan: "什么时间运动最好？", opsi: ["A. 早上8点", "B. 早上9点", "C. 下午3点", "D. 晚上7点"], jawaban: "B" },
+                { percakapan: ["A: 冬天运动要注意什么？", "B: 要晚一些。"], pertanyaan: "冬天运动应该？", opsi: ["A. 晚一些", "B. 早一些", "C. 一样", "D. 无所谓"], jawaban: "A" },
+                { percakapan: ["A: 运动完口渴怎么办？", "B: 不要马上喝水。"], pertanyaan: "运动完能马上喝水吗？", opsi: ["A. 能", "B. 不能", "C. 喝一点", "D. 不知道"], jawaban: "B" },
+                { percakapan: ["A: 你吃饱了吗？", "B: 还没呢。"], pertanyaan: "B现在感觉？", opsi: ["A. 饿", "B. 饱", "C. 渴", "D. 累"], jawaban: "A" },
+                { percakapan: ["A: 你决定去哪儿旅行？", "B: 我还没决定。"], pertanyaan: "B决定了没有？", opsi: ["A. 决定了", "B. 没决定", "C. 可能去", "D. 不知道"], jawaban: "B" }
+            ];
+            let listeningData = shuffleArray([...listeningOriginal]);
+            let listeningUserAnswers = new Array(10).fill(null);
+            const listeningDiv = document.getElementById('listening-soal');
+            listeningDiv.innerHTML = listeningData.map((item, idx) => {
+                let dialogHTML = '<div class="dialog-box">';
+                item.percakapan.forEach(baris => dialogHTML += `<div class="dialog-line">${baris}</div>`);
+                dialogHTML += '</div>';
+                dialogHTML += `<div class="pertanyaan">${idx+1}. ${item.pertanyaan}</div><div class="opsi-container">`;
+                item.opsi.forEach((opsi, opsiIdx) => {
+                    const huruf = String.fromCharCode(65+opsiIdx);
+                    dialogHTML += `<span class="btn-opsi" onclick="pilihListening(${idx}, '${huruf}')" id="listen-${idx}-${huruf}">${opsi}</span>`;
+                });
+                dialogHTML += '</div>';
+                return `<div class="soal-item" data-listen="${idx}">${dialogHTML}</div>`;
+            }).join('');
+            window.pilihListening = function(idx, huruf) {
+                listeningUserAnswers[idx] = huruf;
+                document.querySelector(`[data-listen="${idx}"]`).querySelectorAll('.btn-opsi').forEach(btn => btn.classList.remove('selected'));
+                document.getElementById(`listen-${idx}-${huruf}`).classList.add('selected');
+            };
+
+            // ========== 3. PILIHAN GANDA (10 soal kosakata) ==========
+            const pgOriginal = [
+                { soal: "“一共” 的意思是？", a: "total", b: "bersama", c: "satu", d: "semua", jawab: "a" },
+                { soal: "“邻居” 是指？", a: "teman", b: "tetangga", c: "saudara", d: "rekan", jawab: "b" },
+                { soal: "“后来” 的意思是？", a: "kemudian", b: "sekarang", c: "dulu", d: "nanti", jawab: "a" },
+                { soal: "“爱好” 的意思是？", a: "hobi", b: "cinta", c: "baik", d: "suka", jawab: "a" },
+                { soal: "“办法” 的意思是？", a: "cara", b: "tempat", c: "waktu", d: "uang", jawab: "a" },
+                { soal: "“饱” 的意思是？", a: "kenyang", b: "lapar", c: "haus", d: "lelah", jawab: "a" },
+                { soal: "“为了” 的意思是？", a: "untuk", b: "karena", c: "meski", d: "tetapi", jawab: "a" },
+                { soal: "“决定” 的意思是？", a: "memutuskan", b: "memilih", c: "merencanakan", d: "mencoba", jawab: "a" },
+                { soal: "“根据” 的意思是？", a: "berdasarkan", b: "menurut", c: "karena", d: "untuk", jawab: "a" },
+                { soal: "“渴” 的意思是？", a: "haus", b: "kenyang", c: "lapar", d: "lelah", jawab: "a" }
+            ];
+            let pgData = shuffleArray([...pgOriginal]);
+            let pgUserAnswers = new Array(10).fill(null);
+            const pgContainer = document.getElementById('pilihan-ganda-container');
+            pgContainer.innerHTML = pgData.map((item, idx) => {
+                return `<div class="soal-item" data-pg="${idx}">
+                    <p style="font-size:1.3rem;font-weight:700;">${idx+1}. ${item.soal}</p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;">
+                        <span class="btn-pilih" onclick="pilihPG(${idx},'a',this)">A. ${item.a}</span>
+                        <span class="btn-pilih" onclick="pilihPG(${idx},'b',this)">B. ${item.b}</span>
+                        <span class="btn-pilih" onclick="pilihPG(${idx},'c',this)">C. ${item.c}</span>
+                        <span class="btn-pilih" onclick="pilihPG(${idx},'d',this)">D. ${item.d}</span>
+                    </div>
+                </div>`;
+            }).join('');
+            window.pilihPG = function(idx, pilih, el) {
+                pgUserAnswers[idx] = pilih;
+                const parent = el.closest('.soal-item');
+                parent.querySelectorAll('.btn-pilih').forEach(b => b.classList.remove('selected'));
+                el.classList.add('selected');
+            };
+
+            // ========== 4. ISIAN HANZI (10 soal) ==========
+            const isianSoalFixed = [
+                { kalimat: "我打算____三天假。", jawab: "请假" },
+                { kalimat: "我们____有十个人。", jawab: "一共" },
+                { kalimat: "他是我的老____。", jawab: "邻居" },
+                { kalimat: "____我们成了好朋友。", jawab: "后来" },
+                { kalimat: "我的____是看书。", jawab: "爱好" },
+                { kalimat: "我有一个好____。", jawab: "办法" },
+                { kalimat: "我吃得很____。", jawab: "饱" },
+                { kalimat: "____健康，我每天锻炼。", jawab: "为了" },
+                { kalimat: "我____明天去上海。", jawab: "决定" },
+                { kalimat: "运动要____自己的情况。", jawab: "根据" }
+            ];
+            let isianSoal = shuffleArray([...isianSoalFixed]);
+            let bankKataIsian = ["请假","一共","邻居","后来","爱好","办法","饱","为了","决定","根据","选择","冬天","必须","情况","渴"];
+            let bankKataShuffled = shuffleArray([...bankKataIsian]);
+            const bankContainer = document.getElementById('bankKataIsian');
+            bankContainer.innerHTML = '';
+            bankKataShuffled.forEach(kata => {
+                const btn = document.createElement('span');
+                btn.className = 'btn-kata';
+                btn.textContent = kata;
+                btn.setAttribute('data-kata', kata);
+                btn.onclick = function() {
+                    const active = document.activeElement;
+                    if (active && active.classList.contains('input-isian')) {
+                        active.value = kata;
+                    } else {
+                        alert('Klik pada kotak input yang ingin diisi terlebih dahulu.');
+                    }
+                };
+                bankContainer.appendChild(btn);
+            });
+            const isianContainer = document.getElementById('soal-isian-container');
+            isianContainer.innerHTML = '';
+            isianSoal.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'soal-item soal-isian';
+                div.setAttribute('data-isian', idx);
+                div.innerHTML = `<p style="font-size:1.3rem;">${idx+1}. ${item.kalimat.replace('____','______')}</p>
+                                <input class="input-kotak input-isian" type="text" id="isian-${idx}" data-jawaban="${item.jawab}" placeholder="ketik hanzi" autocomplete="off">`;
+                isianContainer.appendChild(div);
+            });
+
+            // ========== 5. MENGETIK HANZI (pinyin) ==========
+            const hanziOriginal = [
+                { pinyin: "qǐngjià", arti: "cuti", hanzi: "请假" },
+                { pinyin: "yígòng", arti: "total", hanzi: "一共" },
+                { pinyin: "línjū", arti: "tetangga", hanzi: "邻居" },
+                { pinyin: "hòulái", arti: "kemudian", hanzi: "后来" },
+                { pinyin: "àihào", arti: "hobi", hanzi: "爱好" },
+                { pinyin: "bànfǎ", arti: "cara", hanzi: "办法" },
+                { pinyin: "bǎo", arti: "kenyang", hanzi: "饱" },
+                { pinyin: "wèile", arti: "untuk", hanzi: "为了" },
+                { pinyin: "juédìng", arti: "memutuskan", hanzi: "决定" },
+                { pinyin: "xuǎnzé", arti: "memilih", hanzi: "选择" }
+            ];
+            let hanziFromPinyin = shuffleArray([...hanziOriginal]);
+            const ketikGrid = document.getElementById('ketik-hanzi-grid');
+            ketikGrid.innerHTML = hanziFromPinyin.map((item, idx) => {
+                return `<div class="soal-item">
+                    <p style="font-size:1.2rem;"><strong>${idx+1}. ${item.pinyin}</strong> (${item.arti})</p>
+                    <input class="input-kotak" type="text" id="hanziInput${idx}" placeholder="ketik hanzi" autocomplete="off">
+                </div>`;
+            }).join('');
+
+            // ========== 6. INDONESIA → HANZI ==========
+            const indoOriginal = [
+                { arti: "cuti", hanzi: "请假" },
+                { arti: "total", hanzi: "一共" },
+                { arti: "tetangga", hanzi: "邻居" },
+                { arti: "kemudian", hanzi: "后来" },
+                { arti: "hobi", hanzi: "爱好" },
+                { arti: "cara", hanzi: "办法" },
+                { arti: "kenyang", hanzi: "饱" },
+                { arti: "untuk", hanzi: "为了" },
+                { arti: "memutuskan", hanzi: "决定" },
+                { arti: "memilih", hanzi: "选择" }
+            ];
+            let indoToHanzi = shuffleArray([...indoOriginal]);
+            const indoGrid = document.getElementById('indo-hanzi-grid');
+            indoGrid.innerHTML = indoToHanzi.map((item, idx) => {
+                return `<div class="soal-item">
+                    <p style="font-size:1.3rem;"><strong>${idx+1}. ${item.arti}</strong></p>
+                    <input class="input-kotak" type="text" id="indoInput${idx}" placeholder="tulis hanzi" autocomplete="off">
+                </div>`;
+            }).join('');
+
+            // ========== 7. DRAG & DROP MATCHING (2 set) ==========
+            const set1Pairs = [
+                { left: "小丽为什么要请假？", right: "朋友结婚" },
+                { left: "小丽一共请几天假？", right: "三天" },
+                { left: "那个高高的男人是谁？", right: "小丽的丈夫" },
+                { left: "他有什么爱好？", right: "唱歌、画画儿、踢足球" },
+                { left: "周太太多久没运动？", right: "三年" }
+            ];
+            const set2Pairs = [
+                { left: "周太太为什么不舒服？", right: "三年没运动" },
+                { left: "周明建议怎么做？", right: "不用去医院，多运动" },
+                { left: "什么时间运动最好？", right: "早上9点" },
+                { left: "冬天运动要注意什么？", right: "要再晚一些" },
+                { left: "运动完口渴怎么办？", right: "不要马上喝水" }
+            ];
+            let pairSet1 = {}; let pairSet2 = {};
+            for (let i=0; i<5; i++) { pairSet1[i] = null; pairSet2[i] = null; }
+
+            let dragActive = false, draggedElement = null, draggedSet = null, draggedLeftIdx = null;
+            let ghost = document.getElementById('dragGhost');
+
+            function renderDragDropSet(setId, pairs, containerId) {
+                let leftItems = pairs.map(p => p.left);
+                let rightItems = pairs.map(p => p.right);
+                leftItems = shuffleArray(leftItems);
+                rightItems = shuffleArray(rightItems);
+                const cont = document.getElementById(containerId);
+                cont.innerHTML = `<div class="kolom-pasangan" id="left-${setId}">
+                                    <h3 style="background:#ffb347;padding:10px;border-radius:30px;">⬅️ Kiri (tarik)</h3>
+                                    <div id="left-${setId}-list"></div>
+                                  </div>
+                                  <div class="kolom-pasangan" id="right-${setId}">
+                                    <h3 style="background:#6ac46a;padding:10px;border-radius:30px;">➡️ Kanan (lepas)</h3>
+                                    <div id="right-${setId}-list"></div>
+                                  </div>`;
+                const leftList = document.getElementById(`left-${setId}-list`);
+                const rightList = document.getElementById(`right-${setId}-list`);
+                window[`pairMap${setId}`] = {};
+                pairs.forEach(p => { window[`pairMap${setId}`][p.left] = p.right; });
+                leftItems.forEach((txt, i) => {
+                    let div = document.createElement('div');
+                    div.className = 'pair-item-left';
+                    div.id = `left-${setId}-${i}`;
+                    div.innerHTML = txt;
+                    div.setAttribute('data-left-text', txt);
+                    div.setAttribute('data-left-idx', i);
+                    div.setAttribute('data-set', setId);
+                    div.addEventListener('pointerdown', dragStartHandler);
+                    leftList.appendChild(div);
+                });
+                rightItems.forEach((txt, i) => {
+                    let div = document.createElement('div');
+                    div.className = 'pair-item-right';
+                    div.id = `right-${setId}-${i}`;
+                    div.innerHTML = txt;
+                    div.setAttribute('data-right-text', txt);
+                    div.setAttribute('data-right-idx', i);
+                    div.setAttribute('data-set', setId);
+                    div.addEventListener('pointerup', dropHandler);
+                    div.addEventListener('pointerenter', dragEnterHandler);
+                    rightList.appendChild(div);
+                });
+            }
+
+            function dragStartHandler(e) {
+                e.preventDefault();
+                if (dragActive) return;
+                draggedElement = this;
+                draggedSet = this.getAttribute('data-set');
+                draggedLeftIdx = parseInt(this.getAttribute('data-left-idx'));
+                ghost.textContent = this.textContent;
+                ghost.style.display = 'block';
+                updateGhostPosition(e);
+                this.classList.add('dragging');
+                dragActive = true;
+                window.addEventListener('pointermove', dragMoveHandler);
+                window.addEventListener('pointerup', dragEndHandler);
+                window.addEventListener('pointercancel', dragEndHandler);
+            }
+            function dragMoveHandler(e) {
+                if (!dragActive) return;
+                e.preventDefault();
+                updateGhostPosition(e);
+            }
+            function dragEnterHandler(e) {
+                if (!dragActive) return;
+                e.preventDefault();
+            }
+            function dropHandler(e) {
+                if (!dragActive) return;
+                e.preventDefault();
+                const rightSet = this.getAttribute('data-set');
+                const rightText = this.getAttribute('data-right-text');
+                if (rightSet !== draggedSet) { dragEndHandler(e); return; }
+                const store = (draggedSet === 's1') ? pairSet1 : pairSet2;
+                const prevRightText = store[draggedLeftIdx];
+                if (prevRightText) {
+                    draggedElement.classList.remove('paired');
+                    const prevRightEls = document.querySelectorAll(`#right-${draggedSet} .pair-item-right`);
+                    prevRightEls.forEach(el => {
+                        if (el.getAttribute('data-right-text') === prevRightText) el.classList.remove('paired');
+                    });
+                }
+                const rightEls = document.querySelectorAll(`#right-${draggedSet} .pair-item-right`);
+                rightEls.forEach(el => {
+                    if (el.getAttribute('data-right-text') === rightText) {
+                        el.classList.remove('paired');
+                        for (let key in store) {
+                            if (store[key] === rightText) {
+                                store[key] = null;
+                                const leftEl = document.getElementById(`left-${draggedSet}-${key}`);
+                                if (leftEl) leftEl.classList.remove('paired');
+                            }
+                        }
+                    }
+                });
+                store[draggedLeftIdx] = rightText;
+                draggedElement.classList.add('paired');
+                this.classList.add('paired');
+                dragEndHandler(e);
+            }
+            function updateGhostPosition(e) {
+                let x, y;
+                if (e.touches) {
+                    x = e.touches[0].clientX;
+                    y = e.touches[0].clientY;
+                } else {
+                    x = e.clientX;
+                    y = e.clientY;
+                }
+                ghost.style.left = x + 'px';
+                ghost.style.top = y + 'px';
+            }
+            function dragEndHandler(e) {
+                if (!dragActive) return;
+                e.preventDefault();
+                ghost.style.display = 'none';
+                if (draggedElement) draggedElement.classList.remove('dragging');
+                window.removeEventListener('pointermove', dragMoveHandler);
+                window.removeEventListener('pointerup', dragEndHandler);
+                window.removeEventListener('pointercancel', dragEndHandler);
+                dragActive = false;
+                draggedElement = null;
+                draggedSet = null;
+                draggedLeftIdx = null;
+            }
+
+            renderDragDropSet('s1', set1Pairs, 'pasangan-set1');
+            renderDragDropSet('s2', set2Pairs, 'pasangan-set2');
+
+            // ========== TIMER ==========
+            const TOTAL_SOAL = 70;
+            const TIME_MINUTES = Math.floor(TOTAL_SOAL * 0.8);
+            let timeLeft = TIME_MINUTES * 60;
+            const timerDisplay = document.getElementById('timerDisplay');
+            let timerInterval = setInterval(function() {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "00:00";
+                    document.getElementById('submitGlobalBtn').click();
+                } else {
+                    timeLeft--;
+                    let minutes = Math.floor(timeLeft / 60);
+                    let seconds = timeLeft % 60;
+                    timerDisplay.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+                }
+            }, 1000);
+
+            // ========== EVALUASI GLOBAL ==========
+            window.evaluasiGlobal = function() {
+                let totalBenar = 0;
+                const totalSoal = 70;
+
+                for (let i=0; i<10; i++) {
+                    const user = bsUserAnswers[i];
+                    const correct = bsData[i].jawaban;
+                    const parent = document.querySelector(`[data-bs="${i}"]`);
+                    if (parent) {
+                        const btns = parent.querySelectorAll('.btn-bs');
+                        btns.forEach(b => b.classList.remove('benar','salah'));
+                        if (user) {
+                            const selectedBtn = document.getElementById(`bs-${i}-${user}`);
+                            if (user === correct) { totalBenar++; selectedBtn.classList.add('benar'); }
+                            else selectedBtn.classList.add('salah');
+                        }
+                    }
+                }
+
+                for (let i=0; i<10; i++) {
+                    const user = listeningUserAnswers[i];
+                    const correct = listeningData[i].jawaban;
+                    const parent = document.querySelector(`[data-listen="${i}"]`);
+                    if (parent) {
+                        const btns = parent.querySelectorAll('.btn-opsi');
+                        btns.forEach(b => b.classList.remove('benar','salah'));
+                        if (user) {
+                            const selectedBtn = document.getElementById(`listen-${i}-${user}`);
+                            if (user === correct) { totalBenar++; selectedBtn.classList.add('benar'); }
+                            else selectedBtn.classList.add('salah');
+                        }
+                    }
+                }
+
+                for (let i=0; i<10; i++) {
+                    const user = pgUserAnswers[i];
+                    const correct = pgData[i].jawab;
+                    const parent = document.querySelector(`[data-pg="${i}"]`);
+                    if (parent) {
+                        const btns = parent.querySelectorAll('.btn-pilih');
+                        btns.forEach(b => b.classList.remove('benar','salah'));
+                        if (user) {
+                            btns.forEach(b => {
+                                if (b.innerText.startsWith(user.toUpperCase()+'.')) {
+                                    if (user === correct) { totalBenar++; b.classList.add('benar'); }
+                                    else b.classList.add('salah');
+                                }
+                            });
+                        }
+                    }
+                }
+
+                for (let i=0; i<10; i++) {
+                    const inp = document.getElementById(`isian-${i}`);
+                    if (inp) {
+                        inp.classList.remove('benar','salah');
+                        const userAns = inp.value.trim();
+                        const correct = inp.dataset.jawaban;
+                        if (userAns === correct) { totalBenar++; inp.classList.add('benar'); }
+                        else if (userAns !== '') inp.classList.add('salah');
+                    }
+                }
+
+                for (let i=0; i<10; i++) {
+                    const inp = document.getElementById(`hanziInput${i}`);
+                    const correct = hanziFromPinyin[i].hanzi;
+                    inp.classList.remove('benar','salah');
+                    if (inp.value.trim() === correct) { totalBenar++; inp.classList.add('benar'); }
+                    else if (inp.value.trim() !== '') inp.classList.add('salah');
+                }
+
+                for (let i=0; i<10; i++) {
+                    const inp = document.getElementById(`indoInput${i}`);
+                    const correct = indoToHanzi[i].hanzi;
+                    inp.classList.remove('benar','salah');
+                    if (inp.value.trim() === correct) { totalBenar++; inp.classList.add('benar'); }
+                    else if (inp.value.trim() !== '') inp.classList.add('salah');
+                }
+
+                for (let leftIdx=0; leftIdx<5; leftIdx++) {
+                    const leftEl = document.getElementById(`left-s1-${leftIdx}`);
+                    if (!leftEl) continue;
+                    const leftText = leftEl.getAttribute('data-left-text');
+                    const rightText = pairSet1[leftIdx];
+                    leftEl.classList.remove('benar','salah');
+                    if (rightText) {
+                        const correctRight = window.pairMaps1[leftText];
+                        const rightEls = document.querySelectorAll(`#right-s1 .pair-item-right`);
+                        rightEls.forEach(el => el.classList.remove('benar','salah'));
+                        if (rightText === correctRight) { 
+                            totalBenar++; 
+                            leftEl.classList.add('benar'); 
+                            rightEls.forEach(el => {
+                                if (el.getAttribute('data-right-text') === rightText) el.classList.add('benar');
+                            });
+                        } else {
+                            leftEl.classList.add('salah');
+                            rightEls.forEach(el => {
+                                if (el.getAttribute('data-right-text') === rightText) el.classList.add('salah');
+                            });
+                        }
+                    }
+                }
+                for (let leftIdx=0; leftIdx<5; leftIdx++) {
+                    const leftEl = document.getElementById(`left-s2-${leftIdx}`);
+                    if (!leftEl) continue;
+                    const leftText = leftEl.getAttribute('data-left-text');
+                    const rightText = pairSet2[leftIdx];
+                    leftEl.classList.remove('benar','salah');
+                    if (rightText) {
+                        const correctRight = window.pairMaps2[leftText];
+                        const rightEls = document.querySelectorAll(`#right-s2 .pair-item-right`);
+                        rightEls.forEach(el => el.classList.remove('benar','salah'));
+                        if (rightText === correctRight) { 
+                            totalBenar++; 
+                            leftEl.classList.add('benar'); 
+                            rightEls.forEach(el => {
+                                if (el.getAttribute('data-right-text') === rightText) el.classList.add('benar');
+                            });
+                        } else {
+                            leftEl.classList.add('salah');
+                            rightEls.forEach(el => {
+                                if (el.getAttribute('data-right-text') === rightText) el.classList.add('salah');
+                            });
+                        }
+                    }
+                }
+
+                const persen = (totalBenar / totalSoal * 100).toFixed(1);
+                const lulus = persen >= 80 ? '🎉 LULUS (≥80%)' : '❌ BELUM LULUS (target 80%)';
+                const laporanDiv = document.getElementById('laporanGlobal');
+                laporanDiv.style.display = 'block';
+                let reviewButton = '';
+                if (persen >= 80) {
+                    reviewButton = '<button id="reviewBtn" class="btn-review" onclick="window.scrollTo({top: 0, behavior: \'smooth\'});"><i class="fas fa-search"></i> Review Soal</button>';
+                }
+                laporanDiv.innerHTML = `<h2><i class="fas fa-clipboard-check"></i> HASIL AKHIR</h2>
+                    <p style="font-size:2.5rem; margin:20px 0;">${totalBenar} / ${totalSoal} = ${persen}%</p>
+                    <p style="font-size:2rem; background: ${persen>=80?'#1f7a1f':'#b71c1c'}; padding:15px; border-radius:60px;">${lulus}</p>
+                    ${reviewButton}`;
+                clearInterval(timerInterval);
+            };
+            document.getElementById('submitGlobalBtn').addEventListener('click', evaluasiGlobal);
+            window.pairMaps1 = {}; set1Pairs.forEach(p => { window.pairMaps1[p.left] = p.right; });
+            window.pairMaps2 = {}; set2Pairs.forEach(p => { window.pairMaps2[p.left] = p.right; });
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('selectstart', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+    </script>
+</body>
+</html>
